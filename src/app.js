@@ -1,5 +1,5 @@
 import express from "express";
-import generalPetRoutes from "./routes/general_pets.routes.js";
+import generalPetRoutes from "./routes/general_pet.routes.js";
 import logger from "./middleware/logger.js";
 import errorHandler from "./middleware/error.js";
 

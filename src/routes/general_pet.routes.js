@@ -1,6 +1,6 @@
 import { Router } from "express";
 
-import { listGeneralPets } from "../controllers/general_pets.controllers.js"
+import { listGeneralPets } from "../controllers/general_pet.controllers.js"
 
 const router = Router();
 

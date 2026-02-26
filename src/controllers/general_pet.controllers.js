@@ -1,4 +1,4 @@
-import { getGeneralPetsService } from "../services/general_pets.service.js";
+import { getGeneralPetsService } from "../services/general_pet.service.js";
 
 export async function listGeneralPets(req, res){
     const generalPets = await getGeneralPetsService();
