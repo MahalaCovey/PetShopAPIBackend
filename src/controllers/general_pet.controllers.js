@@ -1,10 +1,12 @@
 import { getGeneralPetsService, getGeneralPetByIdService, createGeneralPetsService, editGeneralPetByIdService, deleteGeneralPetByIdService } from "../services/general_pet.service.js";
 
+// Shows all records in the General Pet table
 export async function listGeneralPets(req, res){
     const generalPets = await getGeneralPetsService();
     res.json({generalPets});
 }
 
+// Shows specified record in the General Pet table by ID
 export async function getGeneralPet(req, res){
     const id = Number(req.params.id);
     const generalPet = await getGeneralPetByIdService(id);
@@ -16,6 +18,7 @@ export async function getGeneralPet(req, res){
     res.json({message:"Got successfully", generalPet});
 }
 
+// Creates records for the General Pet table
 export async function createGeneralPets(req, res){
     try{
         const {species, price, amount} = req.body;
@@ -28,6 +31,7 @@ export async function createGeneralPets(req, res){
     } 
 }
 
+// Edits a record in the General Pet table by ID
 export async function editGeneralPets(req, res){
     const id = Number(req.params.id);
     const generalPet = await editGeneralPetByIdService(id, req.body.species, req.body.price, req.body.amount);
@@ -39,6 +43,7 @@ export async function editGeneralPets(req, res){
     res.json({message:"Edited", generalPet});
 }
 
+// Soft deletes recond in the General Pet table by ID
 export async function deleteGeneralPet(req, res){
     const id = Number(req.params.id);
     const todo = await deleteGeneralPetByIdService(id);
