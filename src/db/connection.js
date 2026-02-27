@@ -4,7 +4,7 @@ const pool = mysql.createPool({
     host:"localhost",
     user:"root",
     password:"password",
-    database:"pets_db"
+    database:"pet_shop_db"
 })
 
 export default pool;

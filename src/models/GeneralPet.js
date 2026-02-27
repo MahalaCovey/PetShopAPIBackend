@@ -19,10 +19,6 @@ const GeneralPet = sequelize.define(
             type: DataTypes.DOUBLE,
             allowNull: false,
         },
-        amount: {
-            type: DataTypes.INTEGER,
-            allowNull: false,
-        },
         in_use: {
             type: DataTypes.BOOLEAN,
             allowNull: true,

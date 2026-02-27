@@ -13,14 +13,14 @@ export async function getGeneralPetById(id){
 }
 
 // Creates records for the General Pet table
-export async function createGeneralPet(species, price, amount){
-    return await GeneralPet.create({species, price, amount});
+export async function createGeneralPet(species, price){
+    return await GeneralPet.create({species, price});
 } 
 
 // Edits a record in the General Pet table by ID
-export async function editGeneralPetById(id, species, price, amount) {
+export async function editGeneralPetById(id, species, price) {
   const [affectedCount] = await GeneralPet.update(
-    {species: species, price: price, amount: amount},
+    {species: species, price: price},
     {where: { general_pet_id: id }});
   console.log("check " + affectedCount);
   return affectedCount;
