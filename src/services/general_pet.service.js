@@ -7,3 +7,20 @@ export async function getGeneralPetsService(){
 export async function getGeneralPetByIdService(id){
     return await GeneralPetModel.getGeneralPetById(id);
 }
+
+export async function createGeneralPetsService(species, price, amount){
+    if(!species || typeof species !=="string" || species.trim()===""){
+        throw new error("Invalid species")
+    }
+    if (price == null || typeof price !== "number") {
+    throw new Error("Invalid price");
+    }
+    if (amount == null || !Number.isInteger(amount)) {
+    throw new Error("Invalid amount");
+    }   
+    return await GeneralPetModel.createGeneralPet(species, price, amount);
+}
+
+export async function editGeneralPetByIdService(id, species, price, amount){
+    return await GeneralPetModel.editGeneralPetById(id, species, price, amount);
+}

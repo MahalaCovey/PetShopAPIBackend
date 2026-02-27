@@ -15,6 +15,10 @@ const GeneralPet = sequelize.define(
             allowNull:false,
             unique: true,
         },
+        price: {
+            type: DataTypes.DOUBLE,
+            allowNull: false,
+        },
         amount: {
             type: DataTypes.INTEGER,
             allowNull: false,
