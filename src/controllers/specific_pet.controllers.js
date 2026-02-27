@@ -1,4 +1,4 @@
-import { getSpecificPetByIdService, getSpecificPetsService } from "../services/specific_pet.service.js";
+import { getSpecificPetByIdService, getSpecificPetsService, createSpecificPetsService, editSpecificPetByIdService, deleteSpecificPetByIdService } from "../services/specific_pet.service.js";
 
 // Shows all records in the Specific Pet table
 export async function listSpecificPets(req, res){
@@ -16,4 +16,40 @@ export async function getSpecificPet(req, res){
     }
 
     res.json({message:"Got successfully", specificPet});
+}
+
+// Creates records for the Specific Pet table
+export async function createSpecificPets(req, res){
+    try{
+        const {general_pet_id, name, description, sex} = req.body;
+        const specificPet = await  createSpecificPetsService(general_pet_id, name, description, sex);
+        res.status(201).json({message:"Created", specificPet});
+    } catch(err){
+        console.log("createSpecificPets log:");
+        res.status(400).json({error:err.message});
+    } 
+}
+
+// Edits a record in the Specific Pet table by ID
+export async function editSpecificPets(req, res){
+    const id = Number(req.params.id);
+    const specificPet = await editSpecificPetByIdService(id, req.body.general_pet_id, req.body.name, req.body.description, req.body.sex);
+
+    if(specificPet.affectedRows==0){
+        return res.status(400).json({error : "Specific Pet not found"});
+    }
+
+    res.json({message:"Edited", specificPet});
+}
+
+// Soft deletes recond in the Specific Pet table by ID
+export async function deleteSpecificPet(req, res){
+    const id = Number(req.params.id);
+    const todo = await deleteSpecificPetByIdService(id);
+
+    if(!todo){
+        return res.status(400).json({error: "Specific pet not found"});
+    }
+
+    res.json({message:"Deleted Successfully"});
 }

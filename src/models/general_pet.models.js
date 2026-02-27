@@ -23,6 +23,7 @@ export async function editGeneralPetById(id, species, price) {
     {species: species, price: price},
     {where: { general_pet_id: id }});
   console.log("check " + affectedCount);
+  console.log("In editGeneralPetById")
   return affectedCount;
 }
 
@@ -32,5 +33,6 @@ export async function deleteGeneralPetById(id) {
     { in_use: false },
     {where: { general_pet_id: id }});
   console.log("check " + affectedCount);
+  console.log("In deleteGeneralPetById")
   return affectedCount;
 }

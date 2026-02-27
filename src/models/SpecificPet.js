@@ -10,14 +10,6 @@ const SpecificPet = sequelize.define(
       autoIncrement: true,
       allowNull: false,
     },
-    general_pet_id: {
-      type: DataTypes.INTEGER,
-      allowNull: false,
-      references: {
-        model: "general_pet", 
-        key: "general_pet_id",
-      },
-    },
     name: {
       type: DataTypes.STRING(255),
       allowNull: false,
@@ -34,6 +26,14 @@ const SpecificPet = sequelize.define(
       type: DataTypes.BOOLEAN,
       allowNull: false,
       defaultValue: true,
+    },
+        general_pet_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: {
+        model: "general_pet", 
+        key: "general_pet_id",
+      },
     },
   },
   {

@@ -11,3 +11,28 @@ export async function getAllSpecificPets(){
 export async function getSpecificPetById(id){
     return await SpecificPet.findByPk(id);
 }
+
+// Creates records for the Specific Pet table
+export async function createSpecificPet(general_pet_id, name, description, sex){
+    return await SpecificPet.create({general_pet_id, name, description, sex});
+}
+
+// Edits a record in the Specific Pet table by ID
+export async function editSpecificPetById(id, general_pet_id, name, description, sex) {
+  const [affectedCount] = await SpecificPet.update(
+    {general_pet_id: general_pet_id, name: name, description: description, sex: sex},
+    {where: { specific_pet_id: id }});
+  console.log("check " + affectedCount);
+  console.log("In editSpecificPetById");
+  return affectedCount;
+}
+
+// Soft deletes recond in the Specific Pet table by ID
+export async function deleteSpecificPetById(id) {
+  const [affectedCount] = await SpecificPet.update(
+    { in_use: false },
+    {where: { specific_pet_id: id }});
+  console.log("check " + affectedCount);
+  console.log("In deleteSpecificPetById")
+  return affectedCount;
+}
