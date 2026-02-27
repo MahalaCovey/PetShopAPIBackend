@@ -24,3 +24,7 @@ export async function createGeneralPetsService(species, price, amount){
 export async function editGeneralPetByIdService(id, species, price, amount){
     return await GeneralPetModel.editGeneralPetById(id, species, price, amount);
 }
+
+export async function deleteGeneralPetByIdService(id){
+    return await GeneralPetModel.deleteGeneralPetById(id);
+}

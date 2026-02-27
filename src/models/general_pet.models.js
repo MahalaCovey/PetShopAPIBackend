@@ -18,6 +18,14 @@ export async function editGeneralPetById(id, species, price, amount) {
   const [affectedCount] = await GeneralPet.update(
     {species: species, price: price, amount: amount},
     {where: { general_pet_id: id }});
-  console.log("check 1 " + affectedCount);
+  console.log("check " + affectedCount);
+  return affectedCount;
+}
+
+export async function deleteGeneralPetById(id) {
+  const [affectedCount] = await GeneralPet.update(
+    { in_use: false },
+    {where: { general_pet_id: id }});
+  console.log("check " + affectedCount);
   return affectedCount;
 }

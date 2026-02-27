@@ -1,4 +1,4 @@
-import { getGeneralPetsService, getGeneralPetByIdService, createGeneralPetsService, editGeneralPetByIdService } from "../services/general_pet.service.js";
+import { getGeneralPetsService, getGeneralPetByIdService, createGeneralPetsService, editGeneralPetByIdService, deleteGeneralPetByIdService } from "../services/general_pet.service.js";
 
 export async function listGeneralPets(req, res){
     const generalPets = await getGeneralPetsService();
@@ -37,4 +37,15 @@ export async function editGeneralPets(req, res){
     }
 
     res.json({message:"Edited", generalPet});
+}
+
+export async function deleteGeneralPet(req, res){
+    const id = Number(req.params.id);
+    const todo = await deleteGeneralPetByIdService(id);
+
+    if(!todo){
+        return res.status(400).json({error: "General pet not found"});
+    }
+
+    res.json({message:"Deleted Successfully"});
 }
