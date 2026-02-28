@@ -1,4 +1,4 @@
-import { getBookmarksService, getBookmarkByIdService, createBookmarksService, editBookmarkByIdService } from "../services/bookmark.service.js";
+import { getBookmarksService, getBookmarkByIdService, createBookmarksService, editBookmarkByIdService, deleteBookmarkByIdService } from "../services/bookmark.service.js";
 
 // Shows all records in the Specific Pet table
 export async function listBookmarks(req, res){
@@ -40,4 +40,16 @@ export async function editBookmarks(req, res){
     }
 
     res.json({message:"Edited", bookmark});
+}
+
+// Soft deletes recond in the Bookmark table by ID
+export async function deleteBookmark(req, res){
+    const id = Number(req.params.id);
+    const todo = await deleteBookmarkByIdService(id);
+
+    if(!todo){
+        return res.status(400).json({error: "Bookmark not found"});
+    }
+
+    res.json({message:"Deleted Successfully"});
 }

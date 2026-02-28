@@ -29,3 +29,12 @@ export async function editBookmarkById(id, specific_pet_id, customer_id) {
   return affectedCount;
 }
 
+// Soft deletes recond in the Bookmark table by ID
+export async function deleteBookmarkById(id) {
+  const [affectedCount] = await Bookmark.update(
+    { in_use: false },
+    {where: { bookmark_id: id }});
+  console.log("check " + affectedCount);
+  console.log("In deleteBookmarkPetById")
+  return affectedCount;
+}
