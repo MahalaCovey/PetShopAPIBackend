@@ -4,3 +4,24 @@ import * as BookmarkModel from "../models/bookmark.models.js"
 export async function getBookmarksService(){
     return await BookmarkModel.getAllBookmarks();
 }
+
+// Shows specified record in the Bookmark table by ID
+export async function getBookmarkByIdService(id){
+    return await BookmarkModel.getBookmarkById(id);
+}
+
+// Creates records for the Bookmark table
+export async function createBookmarksService(specific_pet_id, customer_id){
+    if (!specific_pet_id || typeof specific_pet_id !== "number" || specific_pet_id <= 0) {
+        throw new Error("Invalid specific_pet_id");
+    }
+    if (!customer_id || typeof customer_id !== "number" || customer_id <= 0) {
+        throw new Error("Invalid customer_id");
+    }
+    return await BookmarkModel.createBookmark(specific_pet_id, customer_id);
+}
+
+// Edits a record in the Bookmark table by ID
+export async function editBookmarkByIdService(id, specific_pet_id, customer_id){
+    return await BookmarkModel.editBookmarkById(id, specific_pet_id, customer_id);
+}

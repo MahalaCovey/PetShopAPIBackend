@@ -1,9 +1,13 @@
 import { Router } from "express";
 
-import { listBookmarks } from "../controllers/bookmark.controllers.js"
+import { listBookmarks, getBookmark, createBookmarks, editBookmarks } from "../controllers/bookmark.controllers.js"
 
 const router = Router();
 
 router.get("/", listBookmarks); // Shows all records in the Bookmark table, WORKS
+router.get("/:id/", getBookmark); // Shows specified record in the Specific Pet table by ID, WORKS
+router.post("/", createBookmarks); // Creates records for the Bookmark table, WORKS
+router.patch("/:id/", editBookmarks); // Edits a record in the Bookmark table by ID
+
 
 export default router;
