@@ -1,6 +1,7 @@
 import express from "express";
 import generalPetRoutes from "./routes/general_pet.routes.js";
 import specificPetRoutes from "./routes/specific_pet.routes.js";
+import customerRoutes from "./routes/customer.routes.js";
 import logger from "./middleware/logger.js";
 import errorHandler from "./middleware/error.js";
 
@@ -10,6 +11,7 @@ export function createApp(){
     
     app.use("/api/general_pets", generalPetRoutes);
     app.use("/api/specific_pets", specificPetRoutes);
+    app.use("/api/customers", customerRoutes);
 
     app.use(logger);
     app.use(errorHandler);

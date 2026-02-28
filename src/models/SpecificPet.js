@@ -27,7 +27,7 @@ const SpecificPet = sequelize.define(
       allowNull: false,
       defaultValue: true,
     },
-        general_pet_id: {
+    general_pet_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
       references: {
