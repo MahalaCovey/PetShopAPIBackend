@@ -27,7 +27,7 @@ export async function editGeneralPetById(id, species, price) {
   return affectedCount;
 }
 
-// Soft deletes recond in the General Pet table by ID
+// Soft deletes record in the General Pet table by ID
 export async function deleteGeneralPetById(id) {
   const [affectedCount] = await GeneralPet.update(
     { in_use: false },

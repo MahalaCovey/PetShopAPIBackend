@@ -8,6 +8,6 @@ router.get("/", listCustomers); // Shows all records in the Customer table
 router.get("/:id/", getCustomer); // Shows specified record in the Customer table by ID
 router.post("/", createCustomers); // Creates records for the Customer table
 router.patch("/:id/", editCustomers); // Edits a record in the Customer table by ID
-router.delete("/:id/", deleteCustomer) // Soft deletes recond in the Customer table by ID
+router.delete("/:id/", deleteCustomer) // Soft deletes record in the Customer table by ID
 
 export default router;

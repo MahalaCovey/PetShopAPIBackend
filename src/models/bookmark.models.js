@@ -29,12 +29,32 @@ export async function editBookmarkById(id, specific_pet_id, customer_id) {
   return affectedCount;
 }
 
-// Soft deletes recond in the Bookmark table by ID
+// Soft deletes record in the Bookmark table by ID
 export async function deleteBookmarkById(id) {
   const [affectedCount] = await Bookmark.update(
     { in_use: false },
     {where: { bookmark_id: id }});
   console.log("check " + affectedCount);
-  console.log("In deleteBookmarkPetById")
+  console.log("In deleteBookmarkById")
+  return affectedCount;
+}
+
+// Soft deletes associated Bookmark by Customer ID
+export async function deleteBookmarkByCustomerId(id) {
+  const [affectedCount] = await Bookmark.update(
+    { in_use: false },
+    {where: { customer_id: id }});
+  console.log("check " + affectedCount);
+  console.log("In deleteBookmarkByCustomerId")
+  return affectedCount;
+}
+
+// Soft deletes associated Bookmark by Specific Pet ID
+export async function deleteBookmarkBySpecificPetId(id) {
+  const [affectedCount] = await Bookmark.update(
+    { in_use: false },
+    {where: { specific_pet_id: id }});
+  console.log("check " + affectedCount);
+  console.log("In deleteBookmarkBySpecificPetId")
   return affectedCount;
 }

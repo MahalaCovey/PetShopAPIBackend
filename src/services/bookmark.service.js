@@ -26,7 +26,17 @@ export async function editBookmarkByIdService(id, specific_pet_id, customer_id){
     return await BookmarkModel.editBookmarkById(id, specific_pet_id, customer_id);
 }
 
-// Soft deletes recond in the Bookmark table by ID
+// Soft deletes record in the Bookmark table by ID
 export async function deleteBookmarkByIdService(id){
     return await BookmarkModel.deleteBookmarkById(id);
+}
+
+// Soft deletes record in the Bookmark table by Customer ID
+export async function deleteBookmarkByCustomerIdService(id){
+    return await BookmarkModel.deleteBookmarkByCustomerId(id);
+}
+
+// Soft deletes record in the Bookmark table by Specific Pet ID
+export async function deleteBookmarkBySpecificPetIdService(id){
+    return await BookmarkModel.deleteBookmarkBySpecificPetId(id);
 }

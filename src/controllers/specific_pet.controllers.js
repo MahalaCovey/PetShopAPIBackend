@@ -42,7 +42,7 @@ export async function editSpecificPets(req, res){
     res.json({message:"Edited", specificPet});
 }
 
-// Soft deletes recond in the Specific Pet table by ID
+// Soft deletes record in the Specific Pet table by ID
 export async function deleteSpecificPet(req, res){
     const id = Number(req.params.id);
     const todo = await deleteSpecificPetByIdService(id);

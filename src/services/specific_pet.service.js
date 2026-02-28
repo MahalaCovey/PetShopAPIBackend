@@ -1,4 +1,5 @@
 import * as SpecificPetModel from "../models/specific_pet.models.js"
+import { deleteSpecificPetByGeneralPetId } from "../models/specific_pet.models.js";
 
 // Shows all records in the Specific Pet table
 export async function getSpecificPetsService(){
@@ -32,7 +33,13 @@ export async function editSpecificPetByIdService(id, general_pet_id, name, descr
     return await SpecificPetModel.editSpecificPetById(id, general_pet_id, name, description, sex);
 }
 
-// Soft deletes recond in the General Pet table by ID
+// Soft deletes record in the Specific Pet table by ID
 export async function deleteSpecificPetByIdService(id){
     return await SpecificPetModel.deleteSpecificPetById(id);
+}
+
+// Soft deletes record in the Specific Pet table by General Pet ID
+export async function deleteSpecificPetByGeneralPetIdService(id){
+    console.log("In deleteSpecificPetByGeneralPetIdService")
+    return await SpecificPetModel.deleteSpecificPetByGeneralPetId(id);
 }

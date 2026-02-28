@@ -27,12 +27,22 @@ export async function editSpecificPetById(id, general_pet_id, name, description,
   return affectedCount;
 }
 
-// Soft deletes recond in the Specific Pet table by ID
+// Soft deletes record in the Specific Pet table by ID
 export async function deleteSpecificPetById(id) {
   const [affectedCount] = await SpecificPet.update(
     { in_use: false },
     {where: { specific_pet_id: id }});
   console.log("check " + affectedCount);
   console.log("In deleteSpecificPetById")
+  return affectedCount;
+}
+
+// Soft deletes associated Specific Pet by General Pet ID
+export async function deleteSpecificPetByGeneralPetId(id) {
+  const [affectedCount] = await SpecificPet.update(
+    { in_use: false },
+    {where: { general_pet_id: id }});
+  console.log("check " + affectedCount);
+  console.log("In deleteSpecificPetByGeneralPetId")
   return affectedCount;
 }

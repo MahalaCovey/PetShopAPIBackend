@@ -8,6 +8,6 @@ router.get("/", listBookmarks); // Shows all records in the Bookmark table, WORK
 router.get("/:id/", getBookmark); // Shows specified record in the Specific Pet table by ID, WORKS
 router.post("/", createBookmarks); // Creates records for the Bookmark table, WORKS
 router.patch("/:id/", editBookmarks); // Edits a record in the Bookmark table by ID
-router.delete("/:id/", deleteBookmark) // Soft deletes recond in the Bookmark table by ID
+router.delete("/:id/", deleteBookmark) // Soft deletes record in the Bookmark table by ID
 
 export default router;

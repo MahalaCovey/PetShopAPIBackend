@@ -42,7 +42,7 @@ export async function editCustomers(req, res){
     res.json({message:"Edited", customer});
 }
 
-// Soft deletes recond in the Customer table by ID
+// Soft deletes record in the Customer table by ID
 export async function deleteCustomer(req, res){
     const id = Number(req.params.id);
     const todo = await deleteCustomerByIdService(id);

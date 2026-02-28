@@ -27,7 +27,7 @@ export async function editCustomerById(id, first_name, last_name, email) {
   return affectedCount;
 }
 
-// Soft deletes recond in the Customer table by ID
+// Soft deletes record in the Customer table by ID
 export async function deleteCustomerById(id) {
   const [affectedCount] = await Customer.update(
     { in_use: false },

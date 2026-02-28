@@ -1,4 +1,6 @@
 import * as CustomerModel from "../models/customer.models.js"
+import { deleteBookmarkByCustomerIdService } from "../services/bookmark.service.js";
+
 
 // Shows all records in the Customer table
 export async function getCustomersService(){
@@ -29,7 +31,8 @@ export async function editCustomerByIdService(id, first_name, last_name, email){
     return await CustomerModel.editCustomerById(id, first_name, last_name, email);
 }
 
-// Soft deletes recond in the Customer table by ID
+// Soft deletes record in the Customer table by ID
 export async function deleteCustomerByIdService(id){
+    await deleteBookmarkByCustomerIdService(id);
     return await CustomerModel.deleteCustomerById(id);
 }

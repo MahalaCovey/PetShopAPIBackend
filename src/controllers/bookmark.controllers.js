@@ -42,7 +42,7 @@ export async function editBookmarks(req, res){
     res.json({message:"Edited", bookmark});
 }
 
-// Soft deletes recond in the Bookmark table by ID
+// Soft deletes record in the Bookmark table by ID
 export async function deleteBookmark(req, res){
     const id = Number(req.params.id);
     const todo = await deleteBookmarkByIdService(id);
