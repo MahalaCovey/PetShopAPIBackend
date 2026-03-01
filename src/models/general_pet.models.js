@@ -43,5 +43,4 @@ export async function getGeneralAndSpecificPets(){
   include: [SpecificPet],
   order: [["general_pet_id", "ASC"]]
 });
-
 };

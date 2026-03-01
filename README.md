@@ -44,8 +44,10 @@ general_pet routes
     - Shows the specified record in the general_pet table by ID.
 - POST: http://localhost:3000/api/general_pets/
     - Creates a record in the general_pet table.
+    - Accepts "species" and "price" as Body variables. Everything else is auto-populated.
 - PATCH: http://localhost:3000/api/general_pets/id
     - Edits the specified record in the general_pet table by ID.
+    - Accepts "species" and "price" as Body variables. Everything else is auto-populated.
 - DELETE: http://localhost:3000/api/general_pets/id
     - Soft deletes the specified record in the general_pet table by ID.
 
@@ -56,8 +58,10 @@ specific_pet routes
     - Shows the specified record in the specific_pet table by ID.
 - POST: http://localhost:3000/api/specific_pets/
     - Creates a record in the specific_pet table.
+    - Accepts "general_pet_id", "name", "description" and "sex" as Body variables. Everything else is auto-populated.
 - PATCH: http://localhost:3000/api/specific_pets/id
     - Edits the specified record in the specific_pet table by ID.
+    - Accepts "general_pet_id", "name", "description" and "sex" as Body variables. Everything else is auto-populated.
 - DELETE: http://localhost:3000/api/specific_pets/id
     - Soft deletes the specified record in the specific_pet table by ID.
 
@@ -68,8 +72,10 @@ customer routes
     - Shows the specified record in the customer table by ID.
 - POST: http://localhost:3000/api/customers/
     - Creates a record in the customer table.
+    - Accepts "first_name", "last_name", and "email" as Body variables. Everything else is auto-populated.
 - PATCH: http://localhost:3000/api/customers/id
     - Edits the specified record in the customer table by ID.
+    - Accepts "first_name", "last_name", and "email" as Body variables. Everything else is auto-populated.
 - DELETE: http://localhost:3000/api/customers/id
     - Soft deletes the specified record in the customer table by ID.
 
@@ -80,8 +86,10 @@ bookmark routes
     - Shows the specified record in the bookmark table by ID.
 - POST: http://localhost:3000/api/bookmarks/
     - Creates a record in the bookmark table.
+    - Accepts "specific_pet_id" and "customer_id" as Body variables. Everything else is auto-populated.
 - PATCH: http://localhost:3000/api/bookmarks/id
     - Edits the specified record in the bookmark table by ID.
+    - Accepts "specific_pet_id" and "customer_id" as Body variables. Everything else is auto-populated.
 - DELETE: http://localhost:3000/api/bookmarks/id
     - Soft deletes the specified record in the bookmark table by ID.
 
@@ -89,7 +97,8 @@ bookmark routes
 1. Clone my repository and open it in Visual Studio Code. 
 2. Run the database.sql file to populate the database with CREATE and INSERT statements.
 3. Use the suggested environmental variables below to run the project.
-4. Open Postman and use the above routes to run the project.
+4. Use the "npm run dev" command in the Terminal to start the server.
+5. Open Postman and use the above routes to run the project.
 
 # Environmental Variable Requirements
 - PORT= The port you want to run on. Ex: 3000
