@@ -1,7 +1,7 @@
 # Project Description
 This project is meant to emulate a pet shop with general pets such as cats, and specific pets such as Mr. Whiskers. It also allows customers to bookmark specific pets they like. 
 
-This project contains four tables:
+This project contains four tables:  
 general_pet
 - general_pet_id
 - species
@@ -34,11 +34,68 @@ bookmark
 ## ERD
 ![ERD](PetShopERD.png)
 
-# API Route List
-## general_pet routes
-- http://localhost:3000/api/general_pets/
+# API Route List  
+general_pet routes
+- GET: http://localhost:3000/api/general_pets/
+    - Shows all records in the general_pet table.
+- GET: http://localhost:3000/api/general_pets/all/
+    - Shows all records in the general_pet table and specific_pet table to satisy the relational query requirement.
+- GET: http://localhost:3000/api/general_pets/id
+    - Shows the specified record in the general_pet table by ID.
+- POST: http://localhost:3000/api/general_pets/
+    - Creates a record in the general_pet table.
+- PATCH: http://localhost:3000/api/general_pets/id
+    - Edits the specified record in the general_pet table by ID.
+- DELETE: http://localhost:3000/api/general_pets/id
+    - Soft deletes the specified record in the general_pet table by ID.
 
+specific_pet routes
+- GET: http://localhost:3000/api/specific_pets/
+    - Shows all records in the specific_pet table.
+- GET: http://localhost:3000/api/specific_pets/id
+    - Shows the specified record in the specific_pet table by ID.
+- POST: http://localhost:3000/api/specific_pets/
+    - Creates a record in the specific_pet table.
+- PATCH: http://localhost:3000/api/specific_pets/id
+    - Edits the specified record in the specific_pet table by ID.
+- DELETE: http://localhost:3000/api/specific_pets/id
+    - Soft deletes the specified record in the specific_pet table by ID.
+
+customer routes
+- GET: http://localhost:3000/api/customers/
+    - Shows all records in the customer table.
+- GET: http://localhost:3000/api/customers/id
+    - Shows the specified record in the customer table by ID.
+- POST: http://localhost:3000/api/customers/
+    - Creates a record in the customer table.
+- PATCH: http://localhost:3000/api/customers/id
+    - Edits the specified record in the customer table by ID.
+- DELETE: http://localhost:3000/api/customers/id
+    - Soft deletes the specified record in the customer table by ID.
+
+bookmark routes
+- GET: http://localhost:3000/api/bookmarks/
+    - Shows all records in the bookmark table.
+- GET: http://localhost:3000/api/bookmarks/id
+    - Shows the specified record in the bookmark table by ID.
+- POST: http://localhost:3000/api/bookmarks/
+    - Creates a record in the bookmark table.
+- PATCH: http://localhost:3000/api/bookmarks/id
+    - Edits the specified record in the bookmark table by ID.
+- DELETE: http://localhost:3000/api/bookmarks/id
+    - Soft deletes the specified record in the bookmark table by ID.
 
 # Setup Instructions
+1. Clone my repository and open it in Visual Studio Code. 
+2. Run the database.sql file to populate the database with CREATE and INSERT statements.
+3. Use the suggested environmental variables below to run the project.
+4. Open Postman and use the above routes to run the project.
 
 # Environmental Variable Requirements
+- PORT= The port you want to run on. Ex: 3000
+- NODE_ENV=development
+- DATABASE_HOST=localhost
+- DATABASE_USER= Your username
+- DATABASE_PASSWORD= Your password
+- DATABASE_NAME= The database name you assigned. Ex: pet_shop_db
+- DATABASE_TYPE=mysql
