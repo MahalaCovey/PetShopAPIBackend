@@ -1,6 +1,6 @@
 import pool from "../db/connection.js";
 
-import GeneralPet from "./GeneralPet.js";
+import {GeneralPet, SpecificPet} from "./index.js";
 
 // Shows all records in the General Pet table
 export async function getAllGeneralPets(){
@@ -36,3 +36,12 @@ export async function deleteGeneralPetById(id) {
   console.log("In deleteGeneralPetById")
   return affectedCount;
 }
+
+// Shows all records in General Pet and Specific Pet
+export async function getGeneralAndSpecificPets(){
+  return await GeneralPet.findAll({
+  include: [SpecificPet],
+  order: [["general_pet_id", "ASC"]]
+});
+
+};

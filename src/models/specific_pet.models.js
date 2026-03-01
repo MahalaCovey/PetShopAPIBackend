@@ -46,3 +46,9 @@ export async function deleteSpecificPetByGeneralPetId(id) {
   console.log("In deleteSpecificPetByGeneralPetId")
   return affectedCount;
 }
+
+// Shows associated Specific Pet by General Pet ID
+export async function getSpecificPetByGeneralPetId(id) {
+  return await SpecificPet.findAll(
+  {where: { general_pet_id: id }});
+}

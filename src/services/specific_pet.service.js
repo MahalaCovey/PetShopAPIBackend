@@ -43,3 +43,9 @@ export async function deleteSpecificPetByGeneralPetIdService(id){
     console.log("In deleteSpecificPetByGeneralPetIdService")
     return await SpecificPetModel.deleteSpecificPetByGeneralPetId(id);
 }
+
+// Shows records in the Specific Pet table by General Pet ID
+export async function getSpecificPetByGeneralPetIdService(id){
+    console.log("In getSpecificPetByGeneralPetIdService")
+    return await SpecificPetModel.getSpecificPetByGeneralPetId(id);
+}

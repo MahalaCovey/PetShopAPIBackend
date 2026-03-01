@@ -1,4 +1,4 @@
-import { getGeneralPetsService, getGeneralPetByIdService, createGeneralPetsService, editGeneralPetByIdService, deleteGeneralPetByIdService } from "../services/general_pet.service.js";
+import { getGeneralPetsService, getGeneralPetByIdService, createGeneralPetsService, editGeneralPetByIdService, deleteGeneralPetByIdService, getGeneralAndSpecificPetsService } from "../services/general_pet.service.js";
 
 // Shows all records in the General Pet table
 export async function listGeneralPets(req, res){
@@ -53,4 +53,10 @@ export async function deleteGeneralPet(req, res){
     }
 
     res.json({message:"Deleted Successfully"});
+}
+
+// Shows all records in General Pet and Specific Pet
+export async function listGeneralAndSpecificPets(req, res){
+    const generalAndSpecificPets = await getGeneralAndSpecificPetsService();
+    res.json({generalAndSpecificPets});
 }

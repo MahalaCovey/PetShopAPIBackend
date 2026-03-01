@@ -2,8 +2,8 @@ import { getSpecificPetByIdService, getSpecificPetsService, createSpecificPetsSe
 
 // Shows all records in the Specific Pet table
 export async function listSpecificPets(req, res){
-    const generalPets = await getSpecificPetsService();
-    res.json({generalPets});
+    const specificPets = await getSpecificPetsService();
+    res.json({specificPets});
 }
 
 // Shows specified record in the Specific Pet table by ID
