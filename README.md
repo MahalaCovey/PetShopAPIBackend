@@ -101,10 +101,10 @@ bookmark routes
 5. Open Postman and use the above routes to run the project.
 
 # Environmental Variable Requirements
-- PORT= The port you want to run on. Ex: 3000
+- PORT= The port the application runs on. Ex: 3000
 - NODE_ENV=development
-- DATABASE_HOST=localhost
-- DATABASE_USER= Your username
-- DATABASE_PASSWORD= Your password
+- DATABASE_HOST= Database host. Ex: localhost
+- DATABASE_USER= The database account username.
+- DATABASE_PASSWORD= The database account password.
 - DATABASE_NAME= The database name you assigned. Ex: pet_shop_db
 - DATABASE_TYPE=mysql
