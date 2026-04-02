@@ -33,7 +33,15 @@ const Customer = sequelize.define(
             allowNull: false,
             defaultValue: true,
         },
-        customer_password:
+        customer_password:{
+            type: DataTypes.STRING(255),
+            allowNull: false
+        },
+        customer_role:{
+            type: DataTypes.ENUM("admin", "user"),
+            allowNull: false,
+            default: "user"
+        }
     },
     {
         tableName: "customer",

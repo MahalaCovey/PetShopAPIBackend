@@ -79,5 +79,5 @@ export async function createSpecificPet(req, res, next){
     }
 }
 
-// TODO reset userpassword
-// TODO update user record
+// TODO reset customer password
+// TODO update customer record
