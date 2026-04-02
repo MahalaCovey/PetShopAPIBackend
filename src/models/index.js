@@ -8,15 +8,17 @@ import Customer from "./Customer.js";
 GeneralPet.hasMany(SpecificPet, {
   foreignKey: "general_pet_id",
 });
+
 SpecificPet.belongsTo(GeneralPet, {
   foreignKey: "general_pet_id",
 });
 
-SpecificPet.hasMany(Bookmark, {
+SpecificPet.hasOne(Bookmark, {
   foreignKey: "specific_pet_id",
 });
+
 Bookmark.belongsTo(SpecificPet, {
-  foreignKey: "specific_pet_id",  
+  foreignKey: "specific_pet_id",
 });
 
 Customer.hasMany(Bookmark, {
