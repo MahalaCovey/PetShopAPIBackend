@@ -1,4 +1,3 @@
-import { ForeignKeyConstraintError } from "sequelize";
 import sequelize from "../db/sequelize.js";
 import GeneralPet from "./GeneralPet.js";
 import SpecificPet from "./SpecificPet.js";
@@ -24,6 +23,7 @@ Bookmark.belongsTo(SpecificPet, {
 Customer.hasMany(Bookmark, {
   foreignKey: "customer_id",
 });
+
 Bookmark.belongsTo(Customer, {
   foreignKey: "customer_id",
 });
