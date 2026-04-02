@@ -33,6 +33,7 @@ const Customer = sequelize.define(
             allowNull: false,
             defaultValue: true,
         },
+        customer_password:
     },
     {
         tableName: "customer",
