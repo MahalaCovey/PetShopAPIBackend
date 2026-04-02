@@ -1,5 +1,3 @@
-// import { User, Todo } from "../models/index.js"; //controllers must exclusively call on  Services and NOT models
-
 import * as adminService from "../services/admin.service.js"
 import * as bookmarkService from "../services/bookmark.service.js"
 import * as generalPetService from "../services/general_pet.service.js"
