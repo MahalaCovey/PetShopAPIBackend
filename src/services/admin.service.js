@@ -1,7 +1,7 @@
 import { GeneralPet, SpecificPet, Bookmark, Customer } from "../models/index.js";
 
 export async function getAllBookmarkService(){
-    return await Bookmark.findAll( {order: [["task_id", "ASC"]]});
+    return await Bookmark.findAll( {order: [["bookmark_id", "ASC"]]});
 }
 
 export async function getAllCustomerService(){
@@ -11,9 +11,9 @@ export async function getAllCustomerService(){
 }
 
 export async function getAllGeneralPetService(){
-    return await GeneralPet.findAll( {order: [["task_id", "ASC"]]});
+    return await GeneralPet.findAll( {order: [["generl_pet_id", "ASC"]]});
 }
 
 export async function getAllSpecificPetService(){
-    return await SpecificPet.findAll( {order: [["task_id", "ASC"]]});
+    return await SpecificPet.findAll( {order: [["specific_pet_id", "ASC"]]});
 }

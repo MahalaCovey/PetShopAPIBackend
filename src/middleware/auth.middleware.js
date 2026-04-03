@@ -1,5 +1,5 @@
 import { verifyAccessToken } from "../utils/jwt.js";
-import { User } from "../models/index.js";
+import { Customer } from "../models/index.js";
 
 
 export async function requireAuth(req, res, next) {
@@ -12,15 +12,15 @@ export async function requireAuth(req, res, next) {
         }
 
         const decoded = verifyAccessToken(token);
-        const userId = Number(decoded.sub);
+        const customerId = Number(decoded.sub);
 
-        const user = await User.findByPk(userId, {attributes:["customer_id", "first_name", "last_name", "email", "member_since", "in_use", "customer_role"]});
-        console.log("calling middleware", userId, decoded)
-        if (!user){
+        const customer = await Customer.findByPk(customerId, {attributes:["customer_id", "first_name", "last_name", "email", "member_since", "in_use", "customer_role"]});
+        console.log("calling middleware", customerId, decoded)
+        if (!customer){
             return res.status(404).json({error:"Customer does not exist"});
         }
 
-        req.user = user;
+        req.customer = customer;
 
         next();
     }
