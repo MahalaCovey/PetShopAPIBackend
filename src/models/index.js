@@ -28,4 +28,9 @@ Bookmark.belongsTo(Customer, {
   foreignKey: "customer_id",
 });
 
+export async function petShopDatabase(){
+  await sequelize.authenticate();
+  await sequelize.sync();
+}
+
 export { sequelize, GeneralPet, SpecificPet, Bookmark, Customer };
