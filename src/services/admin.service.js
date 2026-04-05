@@ -11,7 +11,7 @@ export async function getAllCustomerService(){
 }
 
 export async function getAllGeneralPetService(){
-    return await GeneralPet.findAll( {order: [["generl_pet_id", "ASC"]]});
+    return await GeneralPet.findAll( {order: [["general_pet_id", "ASC"]]});
 }
 
 export async function getAllSpecificPetService(){
