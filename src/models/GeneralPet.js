@@ -22,7 +22,7 @@ const GeneralPet = sequelize.define(
         in_use: {
             type: DataTypes.BOOLEAN,
             allowNull: true,
-            default: true,
+            defaultValue: true,
         },
     },
     {
