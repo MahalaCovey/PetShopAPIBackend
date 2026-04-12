@@ -7,7 +7,7 @@ const SALT_ROUNDS = 10;
 export async function register({firstName, lastName, email, password, role}){
 
         const normalizeEmail =  email.toLowerCase();
-        console.log(normalizeEmail, "Normalizaed email is")
+        console.log(normalizeEmail, "Normalized email is")
 
         const existing = await Customer.findOne({where: {email: normalizeEmail}});
         console.log("This line is after existing")
@@ -28,7 +28,7 @@ export async function register({firstName, lastName, email, password, role}){
 
         const token = signAccessToken( {sub: String(customer.customer_id),  email: customer.email})
 
-        return {ok: true, data:{token, user:{id: customer.customer_id, firstName: customer.first_name, lastName: customer.last_name, email: customer.email, role: customer.customer_role}}}
+        return {ok: true, data:{token, customer:{id: customer.customer_id, firstName: customer.first_name, lastName: customer.last_name, email: customer.email, role: customer.customer_role}}}
 
 }
 
@@ -48,5 +48,5 @@ export async function login({email, password}){
     }
 
     const token = signAccessToken({sub: String(customer.customer_id), email: customer.email});
-    return {ok: true, data: {token, user:{id:customer.customer_id, firstName: customer.first_name, lastName: customer.last_name, email: customer.email, role: customer.customer_role}}};
+    return {ok: true, data: {token, customer:{id:customer.customer_id, firstName: customer.first_name, lastName: customer.last_name, email: customer.email, role: customer.customer_role}}};
 }
