@@ -1,7 +1,17 @@
-import { getBookmarksService, getBookmarkByIdService, createBookmarksService, editBookmarkByIdService, deleteBookmarkByIdService } from "../services/bookmark.service.js";
+import { getBookmarksService, getBookmarkByIdService, createBookmarksService, editBookmarkByIdService, deleteBookmarkByIdService, listBookmarksService } from "../services/bookmark.service.js";
 
-// Shows all records in the Specific Pet table
-export async function listBookmarks(req, res){
+// Shows customer-specific records in the Bookmark table
+export async function listBookmarks(req, res, next){
+    try {
+        const bookmarks = await listBookmarksService(req.customer);
+        res.json({count: bookmarks.length, bookmarks});
+    } catch (error) {
+        next(error);
+    }
+}
+
+// Shows all records in the Bookmark table
+export async function listAllBookmarks(req, res){
     const bookmarks = await getBookmarksService();
     res.json({bookmarks});
 }

@@ -2,7 +2,10 @@ import { Router } from "express";
 
 import { listSpecificPets, getSpecificPet, createSpecificPets, editSpecificPets, deleteSpecificPet } from "../controllers/specific_pet.controllers.js"
 
+import { requireAuth } from "../middleware/auth.middleware.js";
+
 const router = Router();
+router.use(requireAuth);
 
 router.get("/", listSpecificPets); // Shows all records in the Specific Pet table
 router.get("/:id/", getSpecificPet); // Shows specified record in the Specific Pet table by ID

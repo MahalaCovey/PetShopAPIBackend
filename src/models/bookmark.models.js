@@ -12,6 +12,14 @@ export async function getBookmarkById(id){
     return await Bookmark.findByPk(id);
 }
 
+// Shows customer-specific records in the Bookmark table
+export async function getBookmarksByCustomerId(customer_id) {
+    return await Bookmark.findAll({
+        where: { customer_id: customer_id },
+        order: [["bookmark_id", "ASC"]]
+    });
+}
+
 // Creates records for the Bookmark table
 export async function createBookmark(specific_pet_id, customer_id){
     return await Bookmark.create({specific_pet_id, customer_id});

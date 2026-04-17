@@ -2,7 +2,10 @@ import { Router } from "express";
 
 import { listCustomers, getCustomer, createCustomers, editCustomers, deleteCustomer } from "../controllers/customer.controllers.js"
 
+import { requireAuth } from "../middleware/auth.middleware.js";
+
 const router = Router();
+router.use(requireAuth);
 
 router.get("/", listCustomers); // Shows all records in the Customer table
 router.get("/:id/", getCustomer); // Shows specified record in the Customer table by ID

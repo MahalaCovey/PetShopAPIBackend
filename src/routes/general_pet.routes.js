@@ -2,7 +2,10 @@ import { Router } from "express";
 
 import { listGeneralPets, getGeneralPet, createGeneralPets, editGeneralPets, deleteGeneralPet, listGeneralAndSpecificPets } from "../controllers/general_pet.controllers.js"
 
+import { requireAuth } from "../middleware/auth.middleware.js";
+
 const router = Router();
+router.use(requireAuth);
 
 router.get("/", listGeneralPets); // Shows all records in the General Pet table
 router.get("/all/", listGeneralAndSpecificPets) // Shows all records in the General and Specific Pet table (relational query)

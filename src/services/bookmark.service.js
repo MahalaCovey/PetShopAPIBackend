@@ -1,5 +1,18 @@
 import * as BookmarkModel from "../models/bookmark.models.js"
 
+// Shows customer-specific records in the Bookmark table
+export async function listBookmarksService(customer){
+    if (customer.customer_role === "admin"){
+        return await BookmarkModel.getAllBookmarks(); //Bookmark.findAll({ order: ["bookmark_id", "ASC"]});
+    }
+
+    return await BookmarkModel.getBookmarksByCustomerId(customer.customer_id);
+    // return Bookmark.findAll({
+    //     where: {customer_id: customer},
+    //     order: [["bookmark_id", "ASC"]]
+    // })
+}
+
 // Shows all records in the Bookmark table
 export async function getBookmarksService(){
     return await BookmarkModel.getAllBookmarks();
