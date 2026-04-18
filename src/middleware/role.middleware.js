@@ -1,3 +1,4 @@
+// Enforces a customer role
 export function requireRole(...allowedRoles){
     return (req, res, next) =>{
         if(!req.customer){

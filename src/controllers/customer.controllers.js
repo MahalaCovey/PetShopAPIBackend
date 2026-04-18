@@ -45,9 +45,9 @@ export async function editCustomers(req, res){
 // Soft deletes record in the Customer table by ID
 export async function deleteCustomer(req, res){
     const id = Number(req.params.id);
-    const todo = await deleteCustomerByIdService(id);
+    const customer = await deleteCustomerByIdService(id);
 
-    if(!todo){
+    if(!customer){
         return res.status(400).json({error: "Customer not found"});
     }
 

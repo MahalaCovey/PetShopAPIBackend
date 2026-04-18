@@ -45,9 +45,9 @@ export async function editSpecificPets(req, res){
 // Soft deletes record in the Specific Pet table by ID
 export async function deleteSpecificPet(req, res){
     const id = Number(req.params.id);
-    const todo = await deleteSpecificPetByIdService(id);
+    const specificPet = await deleteSpecificPetByIdService(id);
 
-    if(!todo){
+    if(!specificPet){
         return res.status(400).json({error: "Specific pet not found"});
     }
 

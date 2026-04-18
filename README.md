@@ -1,3 +1,5 @@
+# Note that this README.md file refers to the midterm project.
+
 # Project Description
 This project is meant to emulate a pet shop with general pets such as cats, and specific pets such as Mr. Whiskers. It also allows customers to bookmark specific pets they like. 
 

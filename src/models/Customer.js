@@ -41,6 +41,14 @@ const Customer = sequelize.define(
             type: DataTypes.ENUM("admin", "user"),
             allowNull: false,
             default: "user"
+        },
+        passwordResetTokenHash:{
+            type: DataTypes.STRING(255),
+            allowNull: true,
+        },
+        passwordResetExpiresAt:{
+            type: DataTypes.DATE,
+            allowNull: true
         }
     },
     {

@@ -47,7 +47,7 @@ export async function listAllSpecificPets(req,res,next){
 export async function createBookmark(req, res, next){
     try{
         const {bookmark} = req.body;
-        const bookmarks = await bookmarkService.createCustomerBookmarkService(1, bookmark); //this will have to be updated to create TOdo tied to admin user
+        const bookmarks = await bookmarkService.createCustomerBookmarkService(1, bookmark); 
         res.status(201).json({message:"Created", bookmarks});
     }
     catch(err){
@@ -58,7 +58,7 @@ export async function createBookmark(req, res, next){
 export async function createGeneralPet(req, res, next){
     try{
         const {generalPet} = req.body;
-        const generalPets = await generalPetService.createCustomerGeneralPetService(1, generalPet); //this will have to be updated to create TOdo tied to admin user
+        const generalPets = await generalPetService.createCustomerGeneralPetService(1, generalPet); 
         res.status(201).json({message:"Created", generalPets});
     }
     catch(err){
@@ -69,13 +69,10 @@ export async function createGeneralPet(req, res, next){
 export async function createSpecificPet(req, res, next){
     try{
         const {specificPet} = req.body;
-        const specificPets = await specificPetService.createCustomerSpecificPetService(1, specificPet); //this will have to be updated to create TOdo tied to admin user
+        const specificPets = await specificPetService.createCustomerSpecificPetService(1, specificPet); 
         res.status(201).json({message:"Created", specificPets});
     }
     catch(err){
         res.status(400).json({error: err.message});
     }
 }
-
-// TODO reset customer password
-// TODO update customer record
