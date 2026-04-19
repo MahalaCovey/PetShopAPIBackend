@@ -13,16 +13,15 @@ export function createApp(){
     const app = express();
     app.use(cors());
     app.use(express.json());
-    
+    app.use(logger);
+
     app.use("/api/general_pets", generalPetRoutes);
     app.use("/api/specific_pets", specificPetRoutes);
     app.use("/api/customers", customerRoutes);
     app.use("/api/bookmarks", bookmarkRoutes);
     app.use("/api/auth", authRoutes );  
     app.use("/api/admin", adminRoutes);
-
     
-    app.use(logger);
     app.use(errorHandler);
 
     return app
