@@ -71,7 +71,7 @@ export async function forgotPassword({email}){
         };
     }
 
-    const rawToken = generatePasswordesetToken();
+    const rawToken = generatePasswordResetToken();
     const hashedToken = hashPasswordResetToken(rawToken);
 
     const expiresAt = new Date( Date.now() + RESET_TOKEN_TTL_MINUTES * 60 * 1000);
