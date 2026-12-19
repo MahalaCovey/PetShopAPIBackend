@@ -1,4 +1,4 @@
-# Note that this README.md file refers to the midterm project. Please see the README.md file in the frontend repository for updated information on the final project.
+# Note that this README.md file refers to the backend. Please see the README.md file in the frontend repository for updated information on the final project.
 
 # Project Description
 This project is meant to emulate a pet shop with general pets such as cats, and specific pets such as Mr. Whiskers. It also allows customers to bookmark specific pets they like. 
